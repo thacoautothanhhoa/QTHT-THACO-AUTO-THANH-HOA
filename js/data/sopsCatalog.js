@@ -1,6 +1,6 @@
 // Tự động trích xuất từ Google Sheets THACO AUTO THANH HÓA & bổ sung bản ban hành 2026 (30/11/2026)
 window.PP = window.PP || {};
-window.PP.SOPS_CATALOG_VERSION = '2026-11-30T10:56';
+window.PP.SOPS_CATALOG_VERSION = '2026-11-30T13:35';
 window.PP.SOPS_CATALOG = [
     {
         "id":  "doc-1",
@@ -17338,6 +17338,299 @@ window.PP.SOPS_CATALOG = [
                                 "label":  "Tài liệu",
                                 "viewUrl":  "https://drive.google.com/drive/folders/1J5rMUOGEPcuCB_1P9K8Ca8ZqS5gJaY9T?usp=drive_link",
                                 "downloadUrl":  "https://drive.google.com/drive/folders/1J5rMUOGEPcuCB_1P9K8Ca8ZqS5gJaY9T?usp=drive_link"
+                            }
+                        ]
+    },
+    {
+        "id":  "doc-746",
+        "number":  "379/2026/TB-CTY PP",
+        "title":  "Quy định về quản trị giá bán, chính sách bán hàng, truyền thông quảng cáo xe Kia, Mazda",
+        "summary":  "Tài liệu thuộc mảng Kinh doanh xe DL",
+        "domain":  "Kinh doanh xe DL",
+        "dept":  "KDDL",
+        "scope":  "Văn phòng Điều hành - VPĐH",
+        "docType":  "Thông báo",
+        "issuerLevel":  "PTGĐ CTY PP",
+        "approver":  "PTGĐ CTY PP",
+        "issuedDate":  "22/08/2026",
+        "notes":  "Quy định quản trị giá bán, chính sách bán hàng và truyền thông quảng cáo theo vùng thị trường đối với xe Kia, Mazda.",
+        "driveUrl":  "https://drive.google.com/file/d/1dPq0dXxebAXP1B6t-BcMm5A5ZgbCTrr4/view?usp=drive_link",
+        "downloadUrl":  "https://drive.google.com/uc?export=download\u0026id=1dPq0dXxebAXP1B6t-BcMm5A5ZgbCTrr4",
+        "attachments":  [
+                            {
+                                "label":  "THÔNG BÁO",
+                                "viewUrl":  "https://drive.google.com/file/d/1dPq0dXxebAXP1B6t-BcMm5A5ZgbCTrr4/view?usp=drive_link",
+                                "downloadUrl":  "https://drive.google.com/uc?export=download\u0026id=1dPq0dXxebAXP1B6t-BcMm5A5ZgbCTrr4"
+                            }
+                        ]
+    },
+    {
+        "id":  "doc-747",
+        "number":  "412/2026/TB-CTY PP",
+        "title":  "Quản lý hoạt động Đại lý (Kia, Mazda) từ tháng 10/2026",
+        "summary":  "Tài liệu thuộc mảng Kinh doanh xe DL",
+        "domain":  "Kinh doanh xe DL",
+        "dept":  "KDDL",
+        "scope":  "Văn phòng Điều hành - VPĐH",
+        "docType":  "Thông báo",
+        "issuerLevel":  "PTGĐ CTY PP",
+        "approver":  "PTGĐ CTY PP",
+        "issuedDate":  "23/09/2026",
+        "notes":  "Đã bao gồm Phụ lục 1 (Quy định quản trị bán hàng, đặt mua hàng, tỷ lệ tồn kho) và Phụ lục 2 (Thông tin đầu mối tác nghiệp VPĐH).",
+        "driveUrl":  "https://drive.google.com/file/d/1VGxjN9BjbF4fpVBpgMeXaqwhhCQbSfZA/view?usp=drive_link",
+        "downloadUrl":  "https://drive.google.com/uc?export=download\u0026id=1VGxjN9BjbF4fpVBpgMeXaqwhhCQbSfZA",
+        "attachments":  [
+                            {
+                                "label":  "THÔNG BÁO",
+                                "viewUrl":  "https://drive.google.com/file/d/1VGxjN9BjbF4fpVBpgMeXaqwhhCQbSfZA/view?usp=drive_link",
+                                "downloadUrl":  "https://drive.google.com/uc?export=download\u0026id=1VGxjN9BjbF4fpVBpgMeXaqwhhCQbSfZA"
+                            }
+                        ]
+    },
+    {
+        "id":  "doc-748",
+        "number":  "86/2026/TB-THACO AUTO",
+        "title":  "Chính sách mua xe trả chậm cho Cán bộ nhân viên trong hệ thống THACO",
+        "summary":  "Tài liệu thuộc mảng Kinh doanh xe DL",
+        "domain":  "Kinh doanh xe DL",
+        "dept":  "KDDL",
+        "scope":  "Văn phòng Điều hành - VPĐH",
+        "docType":  "Thông báo",
+        "issuerLevel":  "TGĐ THACO AUTO",
+        "approver":  "TGĐ THACO AUTO",
+        "issuedDate":  "01/07/2026",
+        "notes":  "Đính kèm Quy trình mua xe trả chậm theo hình thức Thuê - Mua xe.",
+        "driveUrl":  "https://drive.google.com/file/d/17T6_ioKvK1XTG0HWLd5nSZ8_JBPv6Vpn/view?usp=drive_link",
+        "downloadUrl":  "https://drive.google.com/uc?export=download\u0026id=17T6_ioKvK1XTG0HWLd5nSZ8_JBPv6Vpn",
+        "attachments":  [
+                            {
+                                "label":  "THÔNG BÁO",
+                                "viewUrl":  "https://drive.google.com/file/d/17T6_ioKvK1XTG0HWLd5nSZ8_JBPv6Vpn/view?usp=drive_link",
+                                "downloadUrl":  "https://drive.google.com/uc?export=download\u0026id=17T6_ioKvK1XTG0HWLd5nSZ8_JBPv6Vpn"
+                            },
+                            {
+                                "label":  "QUY TRÌNH (.pptx)",
+                                "viewUrl":  "https://drive.google.com/file/d/1arBqYviK6KkTuqvSk_WSJkoi5Lgoi4Sn/view?usp=drive_link",
+                                "downloadUrl":  "https://drive.google.com/uc?export=download\u0026id=1arBqYviK6KkTuqvSk_WSJkoi5Lgoi4Sn"
+                            }
+                        ]
+    },
+    {
+        "id":  "doc-749",
+        "number":  "112/2026/TB-KBL THACO AUTO",
+        "title":  "Áp dụng hệ thống biểu mẫu quản trị và điều hành hoạt động Bán hàng xe, Bán hàng Dịch vụ Phụ tùng tại hệ thống Công ty tỉnh thành",
+        "summary":  "Tài liệu thuộc mảng DV\u0026PT xe DL",
+        "domain":  "DV\u0026PT xe DL",
+        "dept":  "DVDL",
+        "scope":  "Văn phòng Điều hành - VPĐH",
+        "docType":  "Thông báo",
+        "issuerLevel":  "GĐ Khối Bán lẻ",
+        "approver":  "GĐ Khối Bán lẻ",
+        "issuedDate":  "27/08/2026",
+        "notes":  "Đã bao gồm Phụ lục danh mục biểu mẫu Kế hoạch kinh doanh \u0026 Quản trị, Văn bản quản trị Kinh doanh xe và DVPT.",
+        "driveUrl":  "https://drive.google.com/file/d/1HU5i7ZHPEArBkM6V24guh4OfjuU07pf7/view?usp=drive_link",
+        "downloadUrl":  "https://drive.google.com/uc?export=download\u0026id=1HU5i7ZHPEArBkM6V24guh4OfjuU07pf7",
+        "attachments":  [
+                            {
+                                "label":  "THÔNG BÁO",
+                                "viewUrl":  "https://drive.google.com/file/d/1HU5i7ZHPEArBkM6V24guh4OfjuU07pf7/view?usp=drive_link",
+                                "downloadUrl":  "https://drive.google.com/uc?export=download\u0026id=1HU5i7ZHPEArBkM6V24guh4OfjuU07pf7"
+                            }
+                        ]
+    },
+    {
+        "id":  "doc-750",
+        "number":  "22/2026/TB-THACO ID-TECH \u0026 AUTO",
+        "title":  "Phân cấp phê duyệt công tác quản trị nhân sự đối với thành phần nhân sự không thuộc nhân sự Lãnh đạo \u0026 Chuyên gia tại THACO ID-TECH \u0026 AUTO",
+        "summary":  "Tài liệu thuộc mảng Nhân sự",
+        "domain":  "Nhân sự",
+        "dept":  "HCNS",
+        "scope":  "Văn phòng Điều hành - VPĐH",
+        "docType":  "Thông báo",
+        "issuerLevel":  "TGĐ BĐH THACO ID-TECH \u0026 AUTO",
+        "approver":  "TGĐ BĐH THACO ID-TECH \u0026 AUTO",
+        "issuedDate":  "12/11/2026",
+        "notes":  "Đã bao gồm Phụ lục chi tiết phân cấp phê duyệt hồ sơ nghiệp vụ nhân sự tại VPĐH, Khối Bán lẻ, CTTT và KCN.",
+        "driveUrl":  "https://drive.google.com/file/d/1ZGDDFyiWqwrg4WUlihjClGqBblNFMvUP/view?usp=drive_link",
+        "downloadUrl":  "https://drive.google.com/uc?export=download\u0026id=1ZGDDFyiWqwrg4WUlihjClGqBblNFMvUP",
+        "attachments":  [
+                            {
+                                "label":  "THÔNG BÁO",
+                                "viewUrl":  "https://drive.google.com/file/d/1ZGDDFyiWqwrg4WUlihjClGqBblNFMvUP/view?usp=drive_link",
+                                "downloadUrl":  "https://drive.google.com/uc?export=download\u0026id=1ZGDDFyiWqwrg4WUlihjClGqBblNFMvUP"
+                            }
+                        ]
+    },
+    {
+        "id":  "doc-751",
+        "number":  "100/2026/QĐ-TGĐ/THACO AUTO",
+        "title":  "Ban hành Quy định quản trị hoạt động hỗ trợ tín dụng tại Công ty THACO AUTO tỉnh thành",
+        "summary":  "Tài liệu thuộc mảng Tài chính Kế toán",
+        "domain":  "Tài chính Kế toán",
+        "dept":  "TCKT",
+        "scope":  "Văn phòng Điều hành - VPĐH",
+        "docType":  "Quy định",
+        "issuerLevel":  "TGĐ THACO AUTO",
+        "approver":  "TGĐ THACO AUTO",
+        "issuedDate":  "19/09/2026",
+        "notes":  "Đã bao gồm Quy định (3 Chương, 8 Điều), Phụ lục I (Danh sách TCTD hợp tác) và Phụ lục II (Lưu đồ tác nghiệp hỗ trợ tín dụng).",
+        "driveUrl":  "https://drive.google.com/file/d/1NHvHVBTgvcsdgvsd9-RM9ApFvOSTHftA/view?usp=drive_link",
+        "downloadUrl":  "https://drive.google.com/uc?export=download\u0026id=1NHvHVBTgvcsdgvsd9-RM9ApFvOSTHftA",
+        "attachments":  [
+                            {
+                                "label":  "QUYẾT ĐỊNH \u0026 QĐ",
+                                "viewUrl":  "https://drive.google.com/file/d/1NHvHVBTgvcsdgvsd9-RM9ApFvOSTHftA/view?usp=drive_link",
+                                "downloadUrl":  "https://drive.google.com/uc?export=download\u0026id=1NHvHVBTgvcsdgvsd9-RM9ApFvOSTHftA"
+                            }
+                        ]
+    },
+    {
+        "id":  "doc-752",
+        "number":  "64/2026/TB-THACO AUTO",
+        "title":  "Danh mục KPI và giao chỉ tiêu KPI Quý II năm 2026 tại Công ty THACO AUTO tỉnh thành",
+        "summary":  "Tài liệu thuộc mảng Kế hoạch",
+        "domain":  "Kế hoạch",
+        "dept":  "NVKH",
+        "scope":  "Văn phòng Điều hành - VPĐH",
+        "docType":  "Thông báo",
+        "issuerLevel":  "TGĐ THACO AUTO",
+        "approver":  "TGĐ THACO AUTO",
+        "issuedDate":  "25/04/2026",
+        "notes":  "Đính kèm Danh mục KPI, quy trình phân cấp chỉ tiêu KPI Quý II/2026 và Biểu mẫu chi tiết theo từng vị trí chức danh.",
+        "driveUrl":  "https://drive.google.com/file/d/1t1SEYf6tyjPWAqZcs7S46Dg3iGMIfU2K/view?usp=drive_link",
+        "downloadUrl":  "https://drive.google.com/uc?export=download\u0026id=1t1SEYf6tyjPWAqZcs7S46Dg3iGMIfU2K",
+        "attachments":  [
+                            {
+                                "label":  "THÔNG BÁO",
+                                "viewUrl":  "https://drive.google.com/file/d/1t1SEYf6tyjPWAqZcs7S46Dg3iGMIfU2K/view?usp=drive_link",
+                                "downloadUrl":  "https://drive.google.com/uc?export=download\u0026id=1t1SEYf6tyjPWAqZcs7S46Dg3iGMIfU2K"
+                            },
+                            {
+                                "label":  "PL01 - BM KPI (.zip)",
+                                "viewUrl":  "https://drive.google.com/file/d/19OCPqp7BqhGP4S01WHyDqe3Gi0GrCwWW/view?usp=drive_link",
+                                "downloadUrl":  "https://drive.google.com/uc?export=download\u0026id=19OCPqp7BqhGP4S01WHyDqe3Gi0GrCwWW"
+                            }
+                        ]
+    },
+    {
+        "id":  "doc-753",
+        "number":  "59/2026/TB-THACO AUTO",
+        "title":  "Cập nhật quy trình thực hiện hồ sơ Hợp đồng, Thanh toán, Quyết toán",
+        "summary":  "Tài liệu thuộc mảng XDCB \u0026 Layout vận hành",
+        "domain":  "XDCB \u0026 Layout vận hành",
+        "dept":  "XDCB",
+        "scope":  "Văn phòng Điều hành - VPĐH",
+        "docType":  "Thông báo",
+        "issuerLevel":  "TGĐ THACO AUTO",
+        "approver":  "TGĐ THACO AUTO",
+        "issuedDate":  "22/04/2026",
+        "notes":  "Áp dụng cho các dự án Đầu tư xây dựng, Nâng cấp cải tạo Showroom do Đại Quang Minh triển khai (kèm Phiếu trình số 03/2026).",
+        "driveUrl":  "https://drive.google.com/file/d/1T3zKHYM-cAlNwpaxqkZhONWAq3KjkI6C/view?usp=drive_link",
+        "downloadUrl":  "https://drive.google.com/uc?export=download\u0026id=1T3zKHYM-cAlNwpaxqkZhONWAq3KjkI6C",
+        "attachments":  [
+                            {
+                                "label":  "THÔNG BÁO",
+                                "viewUrl":  "https://drive.google.com/file/d/1T3zKHYM-cAlNwpaxqkZhONWAq3KjkI6C/view?usp=drive_link",
+                                "downloadUrl":  "https://drive.google.com/uc?export=download\u0026id=1T3zKHYM-cAlNwpaxqkZhONWAq3KjkI6C"
+                            }
+                        ]
+    },
+    {
+        "id":  "doc-754",
+        "number":  "39/2026/TB-THACO AUTO",
+        "title":  "Quy định quản lý cơ sở vật chất và vận hành, duy tu bảo trì công trình Showroom",
+        "summary":  "Tài liệu thuộc mảng XDCB \u0026 Layout vận hành",
+        "domain":  "XDCB \u0026 Layout vận hành",
+        "dept":  "XDCB",
+        "scope":  "Văn phòng Điều hành - VPĐH",
+        "docType":  "Thông báo",
+        "issuerLevel":  "PCT TT THACO AUTO",
+        "approver":  "PCT TT THACO AUTO",
+        "issuedDate":  "31/03/2026",
+        "notes":  "Đính kèm bộ tài liệu tiêu chuẩn vận hành, duy tu bảo trì và các biểu mẫu kiểm tra định kỳ công trình Showroom.",
+        "driveUrl":  "https://drive.google.com/file/d/180nUTZRitkTHN24u_2TiAcCNmerqxFVr/view?usp=drive_link",
+        "downloadUrl":  "https://drive.google.com/uc?export=download\u0026id=180nUTZRitkTHN24u_2TiAcCNmerqxFVr",
+        "attachments":  [
+                            {
+                                "label":  "THÔNG BÁO",
+                                "viewUrl":  "https://drive.google.com/file/d/180nUTZRitkTHN24u_2TiAcCNmerqxFVr/view?usp=drive_link",
+                                "downloadUrl":  "https://drive.google.com/uc?export=download\u0026id=180nUTZRitkTHN24u_2TiAcCNmerqxFVr"
+                            },
+                            {
+                                "label":  "PL01 - ĐÍNH KÈM (.rar)",
+                                "viewUrl":  "https://drive.google.com/file/d/1js07n8_wb542cOma-vfLOgWMPIo6ai7K/view?usp=drive_link",
+                                "downloadUrl":  "https://drive.google.com/uc?export=download\u0026id=1js07n8_wb542cOma-vfLOgWMPIo6ai7K"
+                            }
+                        ]
+    },
+    {
+        "id":  "doc-755",
+        "number":  "101/2026/QĐ-TGĐ THACO AUTO",
+        "title":  "Ban hành Quy định quản lý Giao nhận vận chuyển xe tại Công ty THACO AUTO tỉnh thành",
+        "summary":  "Tài liệu thuộc mảng Kho xe \u0026 GNVC",
+        "domain":  "Kho xe \u0026 GNVC",
+        "dept":  "KHO",
+        "scope":  "Văn phòng Điều hành - VPĐH",
+        "docType":  "Quy định",
+        "issuerLevel":  "TGĐ THACO AUTO",
+        "approver":  "TGĐ THACO AUTO",
+        "issuedDate":  "22/09/2026",
+        "notes":  "Gồm Quyết định ban hành, Nội dung Quy định QĐ 101, Hợp đồng nguyên tắc DV vận chuyển, Format BC chi phí GNVC và Bộ biểu mẫu áp dụng.",
+        "driveUrl":  "https://drive.google.com/file/d/1yp-FcGEf7DdogxWxVkacwvpDqF3qh38O/view?usp=drive_link",
+        "downloadUrl":  "https://drive.google.com/uc?export=download\u0026id=1yp-FcGEf7DdogxWxVkacwvpDqF3qh38O",
+        "attachments":  [
+                            {
+                                "label":  "QUYẾT ĐỊNH",
+                                "viewUrl":  "https://drive.google.com/file/d/1yp-FcGEf7DdogxWxVkacwvpDqF3qh38O/view?usp=drive_link",
+                                "downloadUrl":  "https://drive.google.com/uc?export=download\u0026id=1yp-FcGEf7DdogxWxVkacwvpDqF3qh38O"
+                            },
+                            {
+                                "label":  "NỘI DUNG QĐ",
+                                "viewUrl":  "https://drive.google.com/file/d/1XIfZ8OBhvS8qjA1sFpbKdfe1rFbbFzmS/view?usp=drive_link",
+                                "downloadUrl":  "https://drive.google.com/uc?export=download\u0026id=1XIfZ8OBhvS8qjA1sFpbKdfe1rFbbFzmS"
+                            },
+                            {
+                                "label":  "HĐ NGUYÊN TẮC",
+                                "viewUrl":  "https://drive.google.com/file/d/13diQPpS33V0y7mFCnh6LgOFp2HPCpbnO/view?usp=drive_link",
+                                "downloadUrl":  "https://drive.google.com/uc?export=download\u0026id=13diQPpS33V0y7mFCnh6LgOFp2HPCpbnO"
+                            },
+                            {
+                                "label":  "FORMAT BC CHI PHÍ",
+                                "viewUrl":  "https://drive.google.com/file/d/10_fJljfs6EXwYfV4JG0MwLEBjOaL_M_v/view?usp=drive_link",
+                                "downloadUrl":  "https://drive.google.com/uc?export=download\u0026id=10_fJljfs6EXwYfV4JG0MwLEBjOaL_M_v"
+                            },
+                            {
+                                "label":  "BIỂU MẪU (.rar)",
+                                "viewUrl":  "https://drive.google.com/file/d/1cRsLh-POeZ8_N5y0OQy-AVzoNvQYPVVO/view?usp=drive_link",
+                                "downloadUrl":  "https://drive.google.com/uc?export=download\u0026id=1cRsLh-POeZ8_N5y0OQy-AVzoNvQYPVVO"
+                            }
+                        ]
+    },
+    {
+        "id":  "doc-756",
+        "number":  "78/2026/TB-THACO AUTO",
+        "title":  "Hướng dẫn tuân thủ quy định quản lý chất lượng xe mới tại các Showroom/Đại lý",
+        "summary":  "Tài liệu thuộc mảng Quản lý chất lượng",
+        "domain":  "Quản lý chất lượng",
+        "dept":  "QLCL",
+        "scope":  "Văn phòng Điều hành - VPĐH",
+        "docType":  "Thông báo",
+        "issuerLevel":  "TGĐ THACO AUTO",
+        "approver":  "TGĐ THACO AUTO",
+        "issuedDate":  "19/06/2026",
+        "notes":  "Đính kèm Phụ lục 1–6 hướng dẫn quản lý chất lượng xe mới tiếp nhận, lưu kho, trưng bày, giao nhận nội bộ, PDS và biểu mẫu.",
+        "driveUrl":  "https://drive.google.com/file/d/1D-qcYv_kPdyFvQE1zf0ipcAW_lGdFzdx/view?usp=drive_link",
+        "downloadUrl":  "https://drive.google.com/uc?export=download\u0026id=1D-qcYv_kPdyFvQE1zf0ipcAW_lGdFzdx",
+        "attachments":  [
+                            {
+                                "label":  "THÔNG BÁO",
+                                "viewUrl":  "https://drive.google.com/file/d/1D-qcYv_kPdyFvQE1zf0ipcAW_lGdFzdx/view?usp=drive_link",
+                                "downloadUrl":  "https://drive.google.com/uc?export=download\u0026id=1D-qcYv_kPdyFvQE1zf0ipcAW_lGdFzdx"
+                            },
+                            {
+                                "label":  "PL01-06 (.rar)",
+                                "viewUrl":  "https://drive.google.com/file/d/1tbSkyB0b_23l9SCmWZlYvK1i3Qlt9Vb-/view?usp=drive_link",
+                                "downloadUrl":  "https://drive.google.com/uc?export=download\u0026id=1tbSkyB0b_23l9SCmWZlYvK1i3Qlt9Vb-"
                             }
                         ]
     }
