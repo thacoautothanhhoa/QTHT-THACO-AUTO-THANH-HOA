@@ -21,15 +21,50 @@
     'Ủy quyền & ĐKKD',
   ];
   const DOC_TYPES = ['Tất cả loại VB', 'Quy định', 'Quy trình / SOP', 'Thông báo', 'Hướng dẫn', 'Ủy quyền', 'Pháp lý / ĐKKD', 'Khác'];
+  const ALL_YEARS = 'Tất cả năm';
+  const NO_YEAR = 'Chưa rõ năm';
   const PAGE_SIZE = 50;
 
   const state = {
     scope: 'Tất cả văn bản',
     domain: 'Tất cả mảng',
     docType: 'Tất cả loại VB',
+    year: ALL_YEARS,
     search: '',
     page: 1,
   };
+
+  function extractIssuedYears(issuedDate) {
+    const str = String(issuedDate || '').trim();
+    if (!str) return [];
+    const matches = str.match(/(?:^|[^\d])((?:19|20)\d{2})(?=$|[^\d])/g);
+    if (!matches) return [];
+    const years = new Set();
+    matches.forEach((m) => {
+      const y = m.match(/(19|20)\d{2}/);
+      if (y) years.add(y[0]);
+    });
+    return Array.from(years);
+  }
+
+  function matchesBaseFilters(s, q) {
+    if (state.scope !== 'Tất cả văn bản' && s.scope !== state.scope) return false;
+    const dom = s.domain || s.dept;
+    if (state.domain !== 'Tất cả mảng' && dom !== state.domain) return false;
+    if (state.docType !== 'Tất cả loại VB' && s.docType !== state.docType) return false;
+    if (q) {
+      const hay = `${s.number} ${s.title} ${s.summary || ''} ${dom} ${s.issuerLevel || ''} ${s.notes || ''} ${s.issuedDate || ''}`.toLowerCase();
+      if (!hay.includes(q)) return false;
+    }
+    return true;
+  }
+
+  function matchesYearFilter(s, year) {
+    if (year === ALL_YEARS) return true;
+    const years = extractIssuedYears(s.issuedDate);
+    if (year === NO_YEAR) return years.length === 0;
+    return years.includes(year);
+  }
 
   function deriveDownloadUrl(url) {
     if (!url) return '';
@@ -54,17 +89,7 @@
 
   function getFiltered(sops) {
     const q = state.search.trim().toLowerCase();
-    return sops.filter((s) => {
-      if (state.scope !== 'Tất cả văn bản' && s.scope !== state.scope) return false;
-      const dom = s.domain || s.dept;
-      if (state.domain !== 'Tất cả mảng' && dom !== state.domain) return false;
-      if (state.docType !== 'Tất cả loại VB' && s.docType !== state.docType) return false;
-      if (q) {
-        const hay = `${s.number} ${s.title} ${s.summary || ''} ${dom} ${s.issuerLevel || ''} ${s.notes || ''}`.toLowerCase();
-        if (!hay.includes(q)) return false;
-      }
-      return true;
-    });
+    return sops.filter((s) => matchesBaseFilters(s, q) && matchesYearFilter(s, state.year));
   }
 
   function renderAttachmentButtons(s) {
@@ -87,7 +112,9 @@
 
   function render(ctx) {
     const all = ctx.data.sops;
-    const filtered = getFiltered(all);
+    const q = state.search.trim().toLowerCase();
+    const baseForYear = all.filter((s) => matchesBaseFilters(s, q));
+    const filtered = baseForYear.filter((s) => matchesYearFilter(s, state.year));
     const totalPages = Math.max(1, Math.ceil(filtered.length / PAGE_SIZE));
     if (state.page > totalPages) state.page = 1;
     const startIdx = (state.page - 1) * PAGE_SIZE;
@@ -98,6 +125,33 @@
 
     const existingDomains = new Set(all.map((s) => s.domain || s.dept));
     const domainList = DOMAIN_ORDER.filter((d) => d === 'Tất cả mảng' || existingDomains.has(d));
+
+    const yearCounts = new Map();
+    let noYearCount = 0;
+    baseForYear.forEach((s) => {
+      const years = extractIssuedYears(s.issuedDate);
+      if (!years.length) {
+        noYearCount += 1;
+      } else {
+        years.forEach((y) => yearCounts.set(y, (yearCounts.get(y) || 0) + 1));
+      }
+    });
+    const sortedYears = Array.from(yearCounts.keys()).sort((a, b) => Number(b) - Number(a));
+    if (state.year !== ALL_YEARS && state.year !== NO_YEAR && !yearCounts.has(state.year)) {
+      sortedYears.push(state.year);
+      sortedYears.sort((a, b) => Number(b) - Number(a));
+    }
+    const yearOptions = [
+      { value: ALL_YEARS, label: `${ALL_YEARS} (${baseForYear.length})` },
+      ...sortedYears.map((y) => ({ value: y, label: `Năm ${y} (${yearCounts.get(y) || 0})` })),
+      ...(noYearCount > 0 || state.year === NO_YEAR ? [{ value: NO_YEAR, label: `${NO_YEAR} (${noYearCount})` }] : []),
+    ];
+    const hasActiveFilter =
+      state.scope !== 'Tất cả văn bản' ||
+      state.domain !== 'Tất cả mảng' ||
+      state.docType !== 'Tất cả loại VB' ||
+      state.year !== ALL_YEARS ||
+      Boolean(q);
 
     return `
       <div class="module-header">
@@ -133,16 +187,29 @@
           .join('')}
       </div>
 
+      <div style="font-size:11.5px; font-weight:700; color:var(--text-faint); text-transform:uppercase; margin-bottom:6px;">Lọc theo Thời gian phát hành (Năm ban hành)</div>
+      <div class="pill-bar">
+        ${yearOptions
+          .map(
+            (opt) =>
+              `<button type="button" class="filter-pill ${state.year === opt.value ? 'active' : ''}" data-year="${escapeHtml(opt.value)}">${escapeHtml(opt.label)}</button>`
+          )
+          .join('')}
+      </div>
+
       <div class="toolbar">
         <div class="pill-bar" style="margin-bottom:0;">
           ${DOC_TYPES.map((t) => `<button type="button" class="filter-pill ${state.docType === t ? 'active' : ''}" data-doctype="${escapeHtml(t)}">${escapeHtml(t)}</button>`).join('')}
         </div>
-        <input id="sop-search" class="input" type="search" placeholder="Tìm tên văn bản, số hiệu, ghi chú..." value="${escapeHtml(state.search)}" style="min-width:250px;" />
+        <input id="sop-search" class="input" type="search" placeholder="Tìm tên văn bản, số hiệu, ngày BH, ghi chú..." value="${escapeHtml(state.search)}" style="min-width:250px;" />
       </div>
 
       <div class="toolbar" style="margin-bottom:10px;">
-        <div style="font-size:12.5px; color:var(--text-muted);">
-          Hiển thị <strong>${paged.length}</strong> mục (${startIdx + (paged.length ? 1 : 0)}–${startIdx + paged.length}) trong tổng số <strong>${filtered.length}</strong> / ${all.length} văn bản
+        <div style="display:flex; align-items:center; gap:8px; flex-wrap:wrap; font-size:12.5px; color:var(--text-muted);">
+          <span>
+            Hiển thị <strong>${paged.length}</strong> mục (${startIdx + (paged.length ? 1 : 0)}–${startIdx + paged.length}) trong tổng số <strong>${filtered.length}</strong> / ${all.length} văn bản${state.year !== ALL_YEARS ? ` • <strong style="color:var(--accent);">${state.year === NO_YEAR ? NO_YEAR : `Năm ${escapeHtml(state.year)}`}</strong>` : ''}
+          </span>
+          ${hasActiveFilter ? `<button type="button" id="sop-reset-filters" class="btn btn-sm" style="padding:2px 8px; font-size:11.5px;">✕ Xóa bộ lọc</button>` : ''}
         </div>
         ${
           totalPages > 1
@@ -388,6 +455,23 @@
         state.page = 1;
         ctx.rerender();
       });
+    });
+    container.querySelectorAll('[data-year]').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const picked = btn.getAttribute('data-year');
+        state.year = picked !== ALL_YEARS && state.year === picked ? ALL_YEARS : picked;
+        state.page = 1;
+        ctx.rerender();
+      });
+    });
+    container.querySelector('#sop-reset-filters')?.addEventListener('click', () => {
+      state.scope = 'Tất cả văn bản';
+      state.domain = 'Tất cả mảng';
+      state.docType = 'Tất cả loại VB';
+      state.year = ALL_YEARS;
+      state.search = '';
+      state.page = 1;
+      ctx.rerender();
     });
     container.querySelector('#sop-search')?.addEventListener('input', (e) => {
       state.search = e.target.value;
