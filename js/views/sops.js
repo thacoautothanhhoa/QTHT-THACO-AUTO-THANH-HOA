@@ -92,10 +92,31 @@
     return sops.filter((s) => matchesBaseFilters(s, q) && matchesYearFilter(s, state.year));
   }
 
+  function getTodayDMY() {
+    const d = new Date();
+    const dd = String(d.getDate()).padStart(2, '0');
+    const mm = String(d.getMonth() + 1).padStart(2, '0');
+    return `${dd}/${mm}/${d.getFullYear()}`;
+  }
+
+  function renderSelectOptions(options, currentVal) {
+    const val = String(currentVal || '').trim();
+    const list = val && !options.includes(val) ? [val, ...options] : options;
+    return list
+      .map((opt) => `<option value="${escapeHtml(opt)}" ${opt === val ? 'selected' : ''}>${escapeHtml(opt)}</option>`)
+      .join('');
+  }
+
   function renderAttachmentButtons(s) {
     const atts = getAttachments(s);
+    const editBtn = `<button type="button" class="btn btn-sm" data-edit-sop="${escapeHtml(s.id)}" data-stop-row title="Chỉnh sửa thông tin văn bản">✏️ Sửa</button>`;
     if (!atts.length) {
-      return `<span style="font-size:12px; color:var(--text-faint);">Chưa có link</span>`;
+      return `
+        <div style="display:flex; gap:5px; align-items:center; flex-wrap:wrap;">
+          <span style="font-size:12px; color:var(--text-faint);">Chưa có link</span>
+          ${editBtn}
+        </div>
+      `;
     }
     return atts
       .map((att, idx) => {
@@ -104,6 +125,7 @@
           <div style="display:flex; gap:5px; align-items:center; flex-wrap:wrap; ${idx > 0 ? 'margin-top:4px;' : ''}">
             <a href="${escapeHtml(att.viewUrl)}" target="_blank" rel="noopener noreferrer" class="btn btn-sm" data-stop-row title="Mở xem tài liệu trên Google Drive/Docs">${labelPrefix}Mở xem</a>
             <a href="${escapeHtml(att.downloadUrl || att.viewUrl)}" target="_blank" rel="noopener noreferrer" class="btn btn-blue btn-sm" data-stop-row title="Tải trực tiếp file đính kèm">⬇ Tải về</a>
+            ${idx === 0 ? editBtn : ''}
           </div>
         `;
       })
@@ -269,6 +291,164 @@
     `;
   }
 
+  function renderAttachmentEditRow(att) {
+    return `
+      <div class="sop-att-row" style="display:grid; grid-template-columns:130px 1fr auto; gap:6px; align-items:center; margin-bottom:6px;">
+        <input type="text" class="input sop-att-label" placeholder="Nhãn (VD: Tài liệu)" value="${escapeHtml(att.label || 'Tài liệu')}" />
+        <input type="url" class="input sop-att-url" placeholder="https://drive.google.com/..." value="${escapeHtml(att.viewUrl || '')}" />
+        <button type="button" class="btn btn-sm sop-att-del" title="Xóa liên kết này" style="color:var(--tag-red-text);">✕</button>
+      </div>
+    `;
+  }
+
+  function openSopEditor(ctx, sopId) {
+    const s = ctx.data.sops.find((item) => item.id === sopId);
+    if (!s) return;
+    const atts = getAttachments(s);
+    const scopeOptions = SCOPES.filter((sc) => sc !== 'Tất cả văn bản');
+    const domainOptions = DOMAIN_ORDER.filter((d) => d !== 'Tất cả mảng');
+    const typeOptions = DOC_TYPES.filter((t) => t !== 'Tất cả loại VB');
+
+    const html = `
+      <form id="sop-edit-form" class="form-grid">
+        <div class="form-row-2">
+          <div class="form-field">
+            <label for="se-num">Số hiệu văn bản</label>
+            <input id="se-num" class="input" value="${escapeHtml(s.number || '')}" placeholder="VD: 18/2026/QT-TH" />
+          </div>
+          <div class="form-field">
+            <label for="se-type">Loại văn bản</label>
+            <select id="se-type" class="select">
+              ${renderSelectOptions(typeOptions, s.docType)}
+            </select>
+          </div>
+        </div>
+        <div class="form-field">
+          <label for="se-title">Tên văn bản / Quy trình</label>
+          <input id="se-title" class="input" required value="${escapeHtml(s.title || '')}" />
+        </div>
+        <div class="form-field">
+          <label for="se-notes">Ghi chú / Tóm tắt nội dung</label>
+          <textarea id="se-notes" class="textarea" rows="3" placeholder="Nhập ghi chú hoặc tóm tắt nội dung văn bản...">${escapeHtml(s.notes || s.summary || '')}</textarea>
+        </div>
+        <div class="form-row-2">
+          <div class="form-field">
+            <label for="se-domain">Mảng hoạt động</label>
+            <select id="se-domain" class="select">
+              ${renderSelectOptions(domainOptions, s.domain || s.dept)}
+            </select>
+          </div>
+          <div class="form-field">
+            <label for="se-approver">Cấp phê duyệt</label>
+            <input id="se-approver" class="input" value="${escapeHtml(s.approver || s.issuerLevel || '')}" placeholder="VD: Ban Giám đốc Công ty / Theo phân cấp" />
+          </div>
+        </div>
+        <div class="form-row-2">
+          <div class="form-field">
+            <label for="se-date">Ngày ban hành</label>
+            <input id="se-date" class="input" value="${escapeHtml(s.issuedDate || '')}" placeholder="VD: 30/11/2026 hoặc T05/2025" />
+          </div>
+          <div class="form-field">
+            <label for="se-scope">Phạm vi áp dụng</label>
+            <select id="se-scope" class="select">
+              ${renderSelectOptions(scopeOptions, s.scope)}
+            </select>
+          </div>
+        </div>
+
+        <div class="roi-box">
+          <div style="display:flex; justify-content:space-between; align-items:center; gap:8px; margin-bottom:8px;">
+            <div class="roi-title" style="margin-bottom:0;">Tệp &amp; Liên kết đính kèm</div>
+            <button type="button" id="se-add-att" class="btn btn-sm">+ Thêm link đính kèm</button>
+          </div>
+          <div id="se-att-list">
+            ${atts.length ? atts.map((att) => renderAttachmentEditRow(att)).join('') : renderAttachmentEditRow({ label: 'Tài liệu', viewUrl: '' })}
+          </div>
+        </div>
+
+        <div class="form-actions" style="justify-content:space-between;">
+          <button type="button" id="se-del-btn" class="btn" style="color:var(--tag-red-text);">Xóa văn bản</button>
+          <div style="display:flex; gap:8px;">
+            <button type="button" id="se-cancel-btn" class="btn">Hủy</button>
+            <button type="submit" class="btn btn-blue">💾 Lưu cập nhật</button>
+          </div>
+        </div>
+      </form>
+    `;
+
+    openModal('Chỉnh sửa Văn bản Quản trị', html, (body) => {
+      const attListEl = body.querySelector('#se-att-list');
+
+      const bindDelButtons = () => {
+        attListEl.querySelectorAll('.sop-att-del').forEach((btn) => {
+          btn.onclick = () => {
+            btn.closest('.sop-att-row')?.remove();
+          };
+        });
+      };
+      bindDelButtons();
+
+      body.querySelector('#se-add-att').addEventListener('click', () => {
+        const wrapper = document.createElement('div');
+        wrapper.innerHTML = renderAttachmentEditRow({ label: 'Tài liệu', viewUrl: '' }).trim();
+        attListEl.appendChild(wrapper.firstElementChild);
+        bindDelButtons();
+      });
+
+      body.querySelector('#se-cancel-btn').addEventListener('click', () => openSopDetail(ctx, sopId));
+
+      body.querySelector('#se-del-btn').addEventListener('click', () => {
+        if (!window.confirm(`Xác nhận xóa văn bản "${s.title}"?`)) return;
+        ctx.data.sops = ctx.data.sops.filter((x) => x.id !== s.id);
+        ctx.commit('Đã xóa văn bản');
+        closeModal();
+      });
+
+      body.querySelector('#sop-edit-form').addEventListener('submit', (e) => {
+        e.preventDefault();
+        const domain = body.querySelector('#se-domain').value;
+        const scope = body.querySelector('#se-scope').value;
+        const approver = body.querySelector('#se-approver').value.trim();
+        const notesText = body.querySelector('#se-notes').value.trim();
+        const numberVal = body.querySelector('#se-num').value.trim() || '-';
+
+        const nextAtts = [];
+        attListEl.querySelectorAll('.sop-att-row').forEach((row) => {
+          const viewUrl = row.querySelector('.sop-att-url').value.trim();
+          if (!viewUrl) return;
+          const label = row.querySelector('.sop-att-label').value.trim() || 'Tài liệu';
+          nextAtts.push({
+            label,
+            viewUrl,
+            downloadUrl: deriveDownloadUrl(viewUrl),
+          });
+        });
+
+        const updated = {
+          ...s,
+          number: numberVal,
+          title: body.querySelector('#se-title').value.trim(),
+          docType: body.querySelector('#se-type').value,
+          domain,
+          dept: domain,
+          scope,
+          approver: approver || 'Theo phân cấp',
+          issuerLevel: approver || scope,
+          issuedDate: body.querySelector('#se-date').value.trim(),
+          notes: notesText,
+          summary: notesText || `Tài liệu thuộc mảng ${domain}`,
+          attachments: nextAtts,
+          driveUrl: nextAtts[0]?.viewUrl || '',
+          downloadUrl: nextAtts[0]?.downloadUrl || '',
+        };
+
+        ctx.data.sops = ctx.data.sops.map((item) => (item.id === s.id ? updated : item));
+        ctx.commit(`Đã cập nhật văn bản: ${updated.title}`);
+        openSopDetail(ctx, s.id);
+      });
+    });
+  }
+
   function openSopDetail(ctx, sopId) {
     const s = ctx.data.sops.find((item) => item.id === sopId);
     if (!s) return;
@@ -276,38 +456,44 @@
 
     const html = `
       <div class="form-grid">
-        <div style="display:flex; gap:8px; align-items:center; flex-wrap:wrap;">
-          <span class="code-pill">${escapeHtml(s.number)}</span>
-          <span class="tag tag-gray">${escapeHtml(s.domain || s.dept)}</span>
-          ${renderTag(s.docType)}
-          <span class="tag tag-blue">${escapeHtml(s.scope)}</span>
+        <div style="display:flex; justify-content:space-between; align-items:flex-start; gap:8px; flex-wrap:wrap;">
+          <div style="display:flex; gap:8px; align-items:center; flex-wrap:wrap;">
+            <span class="code-pill">${escapeHtml(s.number)}</span>
+            <span class="tag tag-gray">${escapeHtml(s.domain || s.dept)}</span>
+            ${renderTag(s.docType)}
+            <span class="tag tag-blue">${escapeHtml(s.scope)}</span>
+          </div>
+          <button type="button" id="sop-edit-top-btn" class="btn btn-sm">✏️ Chỉnh sửa</button>
         </div>
         <h3 style="margin:4px 0 0; font-size:17px;">${escapeHtml(s.title)}</h3>
-        <div class="roi-box">
+        <div class="roi-box" data-quick-edit title="Nhấn để chỉnh sửa thông tin văn bản" style="cursor:pointer;">
           <div class="roi-title">Ghi chú / Tóm tắt nội dung</div>
           <div style="color:var(--text-secondary); line-height:1.55;">${escapeHtml(s.notes || s.summary || 'Tài liệu áp dụng theo quy định hiện hành.')}</div>
         </div>
         <div class="form-row-2">
-          <div class="roi-box">
+          <div class="roi-box" data-quick-edit title="Nhấn để chỉnh sửa" style="cursor:pointer;">
             <div class="roi-title">Mảng hoạt động</div>
             <div style="font-weight:600;">${escapeHtml(s.domain || s.dept)}</div>
           </div>
-          <div class="roi-box">
+          <div class="roi-box" data-quick-edit title="Nhấn để chỉnh sửa" style="cursor:pointer;">
             <div class="roi-title">Cấp phê duyệt</div>
             <div style="font-weight:600;">${escapeHtml(s.approver || s.issuerLevel)}</div>
           </div>
-          <div class="roi-box">
+          <div class="roi-box" data-quick-edit title="Nhấn để chỉnh sửa" style="cursor:pointer;">
             <div class="roi-title">Ngày ban hành</div>
             <div class="mono" style="font-weight:600;">${escapeHtml(s.issuedDate || '—')}</div>
           </div>
-          <div class="roi-box">
+          <div class="roi-box" data-quick-edit title="Nhấn để chỉnh sửa" style="cursor:pointer;">
             <div class="roi-title">Phạm vi áp dụng</div>
             <div style="font-weight:600;">${escapeHtml(s.scope)}</div>
           </div>
         </div>
 
         <div class="roi-box">
-          <div class="roi-title">Tệp &amp; Liên kết đính kèm (${atts.length})</div>
+          <div style="display:flex; justify-content:space-between; align-items:center; gap:8px; margin-bottom:4px;">
+            <div class="roi-title" style="margin-bottom:0;">Tệp &amp; Liên kết đính kèm (${atts.length})</div>
+            <button type="button" class="btn btn-sm" data-quick-edit style="padding:2px 8px; font-size:11.5px;">✏️ Sửa link</button>
+          </div>
           ${
             atts.length
               ? atts
@@ -329,14 +515,23 @@
 
         <div class="form-actions" style="justify-content:space-between;">
           <button type="button" id="sop-del-btn" class="btn" style="color:var(--tag-red-text);">Xóa văn bản</button>
-          <button type="button" id="sop-close-btn" class="btn btn-blue">Đóng</button>
+          <div style="display:flex; gap:8px;">
+            <button type="button" id="sop-edit-btn" class="btn">✏️ Chỉnh sửa</button>
+            <button type="button" id="sop-close-btn" class="btn btn-blue">Đóng</button>
+          </div>
         </div>
       </div>
     `;
 
     openModal('Chi tiết Văn bản Quản trị', html, (body) => {
       body.querySelector('#sop-close-btn').addEventListener('click', closeModal);
+      body.querySelector('#sop-edit-btn').addEventListener('click', () => openSopEditor(ctx, s.id));
+      body.querySelector('#sop-edit-top-btn').addEventListener('click', () => openSopEditor(ctx, s.id));
+      body.querySelectorAll('[data-quick-edit]').forEach((el) => {
+        el.addEventListener('click', () => openSopEditor(ctx, s.id));
+      });
       body.querySelector('#sop-del-btn').addEventListener('click', () => {
+        if (!window.confirm(`Xác nhận xóa văn bản "${s.title}"?`)) return;
         ctx.data.sops = ctx.data.sops.filter((x) => x.id !== s.id);
         ctx.commit('Đã xóa văn bản');
         closeModal();
@@ -389,12 +584,16 @@
         <div class="form-row-2">
           <div class="form-field">
             <label for="sf-date">Ngày ban hành</label>
-            <input id="sf-date" class="input" placeholder="dd/mm/yyyy" value="27/11/2026" required />
+            <input id="sf-date" class="input" placeholder="dd/mm/yyyy" value="${escapeHtml(getTodayDMY())}" required />
           </div>
           <div class="form-field">
-            <label for="sf-drive">Link Google Drive / File đính kèm</label>
-            <input id="sf-drive" class="input" type="url" placeholder="https://drive.google.com/..." />
+            <label for="sf-approver">Cấp phê duyệt</label>
+            <input id="sf-approver" class="input" placeholder="VD: Ban Giám đốc Công ty" value="Ban Giám đốc Công ty" />
           </div>
+        </div>
+        <div class="form-field">
+          <label for="sf-drive">Link Google Drive / File đính kèm</label>
+          <input id="sf-drive" class="input" type="url" placeholder="https://drive.google.com/..." />
         </div>
         <div class="form-actions">
           <button type="button" id="sf-cancel" class="btn">Hủy</button>
@@ -421,7 +620,7 @@
           notes: body.querySelector('#sf-summary').value.trim(),
           summary: body.querySelector('#sf-summary').value.trim() || `Tài liệu thuộc mảng ${domain}`,
           issuerLevel: body.querySelector('#sf-scope').value,
-          approver: 'Ban Giám đốc Công ty',
+          approver: body.querySelector('#sf-approver').value.trim() || 'Ban Giám đốc Công ty',
           issuedDate: body.querySelector('#sf-date').value.trim(),
           driveUrl: url,
           downloadUrl: dl,
@@ -489,6 +688,12 @@
     });
     container.querySelectorAll('[data-stop-row]').forEach((el) => {
       el.addEventListener('click', (e) => e.stopPropagation());
+    });
+    container.querySelectorAll('[data-edit-sop]').forEach((btn) => {
+      btn.addEventListener('click', (e) => {
+        e.stopPropagation();
+        openSopEditor(ctx, btn.getAttribute('data-edit-sop'));
+      });
     });
     container.querySelectorAll('[data-open-sop]').forEach((row) => {
       row.addEventListener('click', () => openSopDetail(ctx, row.getAttribute('data-open-sop')));
