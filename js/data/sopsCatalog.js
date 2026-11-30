@@ -1,5 +1,6 @@
-// Tự động trích xuất từ Google Sheets THACO AUTO THANH HÓA (27/11/2026)
+// Tự động trích xuất từ Google Sheets THACO AUTO THANH HÓA & bổ sung bản ban hành 2026 (30/11/2026)
 window.PP = window.PP || {};
+window.PP.SOPS_CATALOG_VERSION = '2026-11-30T10:56';
 window.PP.SOPS_CATALOG = [
     {
         "id":  "doc-1",
@@ -13191,6 +13192,177 @@ window.PP.SOPS_CATALOG = [
                                 "label":  "PL01",
                                 "viewUrl":  "https://drive.google.com/file/d/1SQoTjxHLyT4PjJuF1LW8QLPwNjCuxJ84/view?usp=drive_link",
                                 "downloadUrl":  "https://drive.google.com/uc?export=download\u0026id=1SQoTjxHLyT4PjJuF1LW8QLPwNjCuxJ84"
+                            }
+                        ]
+    },
+    {
+        "id":  "doc-739",
+        "number":  "01/2026",
+        "title":  "Quy định sử dụng và quản lý chữ ký số của Công ty tại THACO AUTO Thanh Hóa",
+        "summary":  "Tài liệu thuộc mảng Kế hoạch",
+        "domain":  "Kế hoạch",
+        "dept":  "NVKH",
+        "scope":  "THACO AUTO Thanh Hóa",
+        "docType":  "Thông báo",
+        "issuerLevel":  "TGĐ CTY",
+        "approver":  "TGĐ CTY",
+        "issuedDate":  "01/04/2026",
+        "notes":  "Quy định quản lý, sử dụng USB Token / Chứng thư số của Công ty (hiệu lực từ 01/04/2026).",
+        "driveUrl":  "https://drive.google.com/file/d/1c5rpyCQR5hG2pc95S2U0Pq1MtawhSlqP/view?usp=drive_link",
+        "downloadUrl":  "https://drive.google.com/uc?export=download\u0026id=1c5rpyCQR5hG2pc95S2U0Pq1MtawhSlqP",
+        "attachments":  [
+                            {
+                                "label":  "THÔNG BÁO",
+                                "viewUrl":  "https://drive.google.com/file/d/1c5rpyCQR5hG2pc95S2U0Pq1MtawhSlqP/view?usp=drive_link",
+                                "downloadUrl":  "https://drive.google.com/uc?export=download\u0026id=1c5rpyCQR5hG2pc95S2U0Pq1MtawhSlqP"
+                            }
+                        ]
+    },
+    {
+        "id":  "doc-740",
+        "number":  "22/2026",
+        "title":  "Danh mục KPI và giao chỉ tiêu KPI Quý II năm 2026 Công ty THACO AUTO Thanh Hóa",
+        "summary":  "Tài liệu thuộc mảng Kế hoạch",
+        "domain":  "Kế hoạch",
+        "dept":  "NVKH",
+        "scope":  "THACO AUTO Thanh Hóa",
+        "docType":  "Thông báo",
+        "issuerLevel":  "TGĐ CTY",
+        "approver":  "TGĐ CTY",
+        "issuedDate":  "29/04/2026",
+        "notes":  "Đính kèm Danh mục KPI, quy trình phân cấp chỉ tiêu KPI Quý II/2026 và Biểu mẫu chi tiết theo chức danh.",
+        "driveUrl":  "https://drive.google.com/file/d/19yViLi8v82O3x08HcFHclNSZmo-LzOLC/view?usp=drive_link",
+        "downloadUrl":  "https://drive.google.com/uc?export=download\u0026id=19yViLi8v82O3x08HcFHclNSZmo-LzOLC",
+        "attachments":  [
+                            {
+                                "label":  "THÔNG BÁO",
+                                "viewUrl":  "https://drive.google.com/file/d/19yViLi8v82O3x08HcFHclNSZmo-LzOLC/view?usp=drive_link",
+                                "downloadUrl":  "https://drive.google.com/uc?export=download\u0026id=19yViLi8v82O3x08HcFHclNSZmo-LzOLC"
+                            },
+                            {
+                                "label":  "PL01 - BM KPI (.rar)",
+                                "viewUrl":  "https://drive.google.com/file/d/1BiVFx8Uq15fjAaqId0KVb3z4skUfPsFp/view?usp=drive_link",
+                                "downloadUrl":  "https://drive.google.com/uc?export=download\u0026id=1BiVFx8Uq15fjAaqId0KVb3z4skUfPsFp"
+                            }
+                        ]
+    },
+    {
+        "id":  "doc-741",
+        "number":  "22/2026",
+        "title":  "Về việc sử dụng chữ ký điện tử thay thế chữ ký trực tiếp trong văn bản nội bộ và trình ký thông qua phần mềm THACO E-SIGN tại THACO AUTO Thanh Hóa",
+        "summary":  "Tài liệu thuộc mảng Kế hoạch",
+        "domain":  "Kế hoạch",
+        "dept":  "NVKH",
+        "scope":  "THACO AUTO Thanh Hóa",
+        "docType":  "Thông báo",
+        "issuerLevel":  "TGĐ CTY",
+        "approver":  "TGĐ CTY",
+        "issuedDate":  "15/05/2026",
+        "notes":  "Áp dụng trình ký điện tử qua THACO e-Sign (đã bao gồm Phụ lục 01 danh mục hồ sơ trình ký).",
+        "driveUrl":  "https://drive.google.com/file/d/1rtfhb9V66ztOgkvag25v8mfCFNnWJ2z7/view?usp=drive_link",
+        "downloadUrl":  "https://drive.google.com/uc?export=download\u0026id=1rtfhb9V66ztOgkvag25v8mfCFNnWJ2z7",
+        "attachments":  [
+                            {
+                                "label":  "THÔNG BÁO",
+                                "viewUrl":  "https://drive.google.com/file/d/1rtfhb9V66ztOgkvag25v8mfCFNnWJ2z7/view?usp=drive_link",
+                                "downloadUrl":  "https://drive.google.com/uc?export=download\u0026id=1rtfhb9V66ztOgkvag25v8mfCFNnWJ2z7"
+                            }
+                        ]
+    },
+    {
+        "id":  "doc-742",
+        "number":  "35/2026",
+        "title":  "Áp dụng hệ thống biểu mẫu quản trị và điều hành hoạt động Bán hàng xe, Bán hàng Dịch vụ Phụ tùng tại Công ty THACO AUTO Thanh Hóa",
+        "summary":  "Tài liệu thuộc mảng Kế hoạch",
+        "domain":  "Kế hoạch",
+        "dept":  "NVKH",
+        "scope":  "THACO AUTO Thanh Hóa",
+        "docType":  "Thông báo",
+        "issuerLevel":  "TGĐ CTY",
+        "approver":  "TGĐ CTY",
+        "issuedDate":  "28/08/2026",
+        "notes":  "Kèm Phụ lục danh mục biểu mẫu Kế hoạch kinh doanh \u0026 Quản trị và Văn bản quản trị Kinh doanh xe, DVPT.",
+        "driveUrl":  "https://drive.google.com/file/d/1RyYlzFY5omQnE7Stqu6YqHQJi_ZZiQnM/view?usp=drive_link",
+        "downloadUrl":  "https://drive.google.com/uc?export=download\u0026id=1RyYlzFY5omQnE7Stqu6YqHQJi_ZZiQnM",
+        "attachments":  [
+                            {
+                                "label":  "THÔNG BÁO",
+                                "viewUrl":  "https://drive.google.com/file/d/1RyYlzFY5omQnE7Stqu6YqHQJi_ZZiQnM/view?usp=drive_link",
+                                "downloadUrl":  "https://drive.google.com/uc?export=download\u0026id=1RyYlzFY5omQnE7Stqu6YqHQJi_ZZiQnM"
+                            }
+                        ]
+    },
+    {
+        "id":  "doc-743",
+        "number":  "36/2026",
+        "title":  "Tăng cường quản trị và thu hồi công nợ Kinh doanh xe, Dịch vụ phụ tùng và Công ty Phân phối tại Công ty THACO AUTO Thanh Hóa",
+        "summary":  "Tài liệu thuộc mảng Kế hoạch",
+        "domain":  "Kế hoạch",
+        "dept":  "NVKH",
+        "scope":  "THACO AUTO Thanh Hóa",
+        "docType":  "Thông báo",
+        "issuerLevel":  "TGĐ CTY",
+        "approver":  "TGĐ CTY",
+        "issuedDate":  "19/09/2026",
+        "notes":  "Đính kèm Phụ lục chi tiết công nợ đến 18/09/2026 và phân giao trách nhiệm thu hồi.",
+        "driveUrl":  "https://drive.google.com/file/d/1sWkno5UY4IG3IFf_s8wjs7AvYZo1tkrX/view?usp=drive_link",
+        "downloadUrl":  "https://drive.google.com/uc?export=download\u0026id=1sWkno5UY4IG3IFf_s8wjs7AvYZo1tkrX",
+        "attachments":  [
+                            {
+                                "label":  "THÔNG BÁO",
+                                "viewUrl":  "https://drive.google.com/file/d/1sWkno5UY4IG3IFf_s8wjs7AvYZo1tkrX/view?usp=drive_link",
+                                "downloadUrl":  "https://drive.google.com/uc?export=download\u0026id=1sWkno5UY4IG3IFf_s8wjs7AvYZo1tkrX"
+                            },
+                            {
+                                "label":  "PL01 - CÔNG NỢ (.xlsx)",
+                                "viewUrl":  "https://drive.google.com/file/d/1vAChWmIMsnWJ4Ve6eyThhpnFoUlDK7TK/view?usp=drive_link",
+                                "downloadUrl":  "https://drive.google.com/uc?export=download\u0026id=1vAChWmIMsnWJ4Ve6eyThhpnFoUlDK7TK"
+                            }
+                        ]
+    },
+    {
+        "id":  "doc-744",
+        "number":  "40/2026",
+        "title":  "Triển khai Quy định quản trị thông tin, chăm sóc và khai thác khách hàng tiềm năng kinh doanh xe Du lịch tại Công ty TNHH Thaco Auto Thanh Hóa",
+        "summary":  "Tài liệu thuộc mảng Kế hoạch",
+        "domain":  "Kế hoạch",
+        "dept":  "NVKH",
+        "scope":  "THACO AUTO Thanh Hóa",
+        "docType":  "Thông báo",
+        "issuerLevel":  "TGĐ CTY",
+        "approver":  "TGĐ CTY",
+        "issuedDate":  "01/10/2026",
+        "notes":  "Quy định quản trị KHTN, bảo hộ và cắt chuyển thông tin trên phần mềm DDMS đối với mảng xe Du lịch.",
+        "driveUrl":  "https://drive.google.com/file/d/1bJmlMNEg66l0lQBCfrsVo9iRe5lhr0kz/view?usp=drive_link",
+        "downloadUrl":  "https://drive.google.com/uc?export=download\u0026id=1bJmlMNEg66l0lQBCfrsVo9iRe5lhr0kz",
+        "attachments":  [
+                            {
+                                "label":  "THÔNG BÁO",
+                                "viewUrl":  "https://drive.google.com/file/d/1bJmlMNEg66l0lQBCfrsVo9iRe5lhr0kz/view?usp=drive_link",
+                                "downloadUrl":  "https://drive.google.com/uc?export=download\u0026id=1bJmlMNEg66l0lQBCfrsVo9iRe5lhr0kz"
+                            }
+                        ]
+    },
+    {
+        "id":  "doc-745",
+        "number":  "41/2026",
+        "title":  "Triển khai Quy định quản trị thông tin, chăm sóc và khai thác khách hàng tiềm năng kinh doanh xe Tải Bus tại Công ty TNHH Thaco Auto Thanh Hóa",
+        "summary":  "Tài liệu thuộc mảng Kế hoạch",
+        "domain":  "Kế hoạch",
+        "dept":  "NVKH",
+        "scope":  "THACO AUTO Thanh Hóa",
+        "docType":  "Thông báo",
+        "issuerLevel":  "TGĐ CTY",
+        "approver":  "TGĐ CTY",
+        "issuedDate":  "01/10/2026",
+        "notes":  "Quy định quản trị KHTN, bảo hộ và cắt chuyển thông tin trên phần mềm DDMS đối với mảng xe Tải Bus.",
+        "driveUrl":  "https://drive.google.com/file/d/1nH0pbFz89ilISi_xq5AQqPZYLRGYdp4K/view?usp=drive_link",
+        "downloadUrl":  "https://drive.google.com/uc?export=download\u0026id=1nH0pbFz89ilISi_xq5AQqPZYLRGYdp4K",
+        "attachments":  [
+                            {
+                                "label":  "THÔNG BÁO",
+                                "viewUrl":  "https://drive.google.com/file/d/1nH0pbFz89ilISi_xq5AQqPZYLRGYdp4K/view?usp=drive_link",
+                                "downloadUrl":  "https://drive.google.com/uc?export=download\u0026id=1nH0pbFz89ilISi_xq5AQqPZYLRGYdp4K"
                             }
                         ]
     },
