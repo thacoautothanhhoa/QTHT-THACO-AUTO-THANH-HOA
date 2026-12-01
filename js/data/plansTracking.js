@@ -6,10 +6,10 @@
  */
 window.PP = window.PP || {};
 window.PP.PLANS_TRACKING = {
-  dataVersion: '2026-12-01T09:28:28',
+  dataVersion: '2026-12-01T10:13:53',
   daily: {
-    dataVersion: '2026-12-01T09:28:28',
-    syncedAt: '01/12/2026 09:28 (Lũy kế hết 30/11)',
+    dataVersion: '2026-12-01T10:13:53',
+    syncedAt: '01/12/2026 10:13 (Lũy kế hết 30/11)',
     reportDate: '30/11/2026',
     cutoffTime: '19:00',
     sourceFile: 'Quản trị thực hiện chỉ tiêu Tháng.2026 - Thaco Auto Thanh Hóa.xlsx',
@@ -28,9 +28,9 @@ window.PP.PLANS_TRACKING = {
       { id: 'v-kia', group: 'Kinh doanh Xe Du lịch', name: 'KIA', thT10: 29, carryOver: 1, planKhqt: 378, planGdtd: 126, contractTarget: 42, monthTarget: 42, planDkm: 35, dayKhqt: 0, dayGdtd: 0, dayContract: 0, dayActual: 0, dayDkm: 0, cumKhqt: 147, cumGdtd: 47, contractActual: 27, monthActual: 27, cumDkm: 20, remKhqt: 429, remGdtd: 24, backlog: 0, xhdNotDkm: 19 },
       { id: 'v-mazda', group: 'Kinh doanh Xe Du lịch', name: 'MAZDA', thT10: 81, carryOver: 1, planKhqt: 864, planGdtd: 288, contractTarget: 96, monthTarget: 96, planDkm: 90, dayKhqt: 0, dayGdtd: 0, dayContract: 0, dayActual: 0, dayDkm: 0, cumKhqt: 1079, cumGdtd: 303, contractActual: 95, monthActual: 94, cumDkm: 81, remKhqt: 3041, remGdtd: 272, backlog: 1, xhdNotDkm: 61 },
       { id: 'v-peugeot', group: 'Kinh doanh Xe Du lịch', name: 'PEUGEOT', thT10: 1, carryOver: 0, planKhqt: 45, planGdtd: 15, contractTarget: 5, monthTarget: 5, planDkm: 4, dayKhqt: 0, dayGdtd: 0, dayContract: 0, dayActual: 0, dayDkm: 0, cumKhqt: 64, cumGdtd: 4, contractActual: 1, monthActual: 1, cumDkm: 2, remKhqt: 179, remGdtd: 5, backlog: 0, xhdNotDkm: 0 },
-      { id: 'v-bmw', group: 'Kinh doanh Xe Du lịch', name: 'BMW', thT10: 2, carryOver: 2, planKhqt: 36, planGdtd: 12, contractTarget: 4, monthTarget: 4, planDkm: 3, dayKhqt: 0, dayGdtd: 0, dayContract: 0, dayActual: 0, dayDkm: 0, cumKhqt: 19, cumGdtd: 3, contractActual: 0, monthActual: 1, cumDkm: 0, remKhqt: 69, remGdtd: 7, backlog: 2, xhdNotDkm: 0 },
-      { id: 'v-dl-sum', group: 'Kinh doanh Xe Du lịch', name: 'Tổng xe DL', isSummary: true, thT10: 113, carryOver: 4, planKhqt: 1323, planGdtd: 441, contractTarget: 147, monthTarget: 147, planDkm: 132, dayKhqt: 0, dayGdtd: 0, dayContract: 0, dayActual: 0, dayDkm: 0, cumKhqt: 1309, cumGdtd: 357, contractActual: 123, monthActual: 123, cumDkm: 103, remKhqt: 3718, remGdtd: 308, backlog: 3, xhdNotDkm: 80 },
-      { id: 'v-sr-th', group: 'Kinh doanh Xe Du lịch', name: 'SR Thanh Hóa', isSubRow: true, thT10: 68, carryOver: 2, planKhqt: 774, planGdtd: 258, contractTarget: 86, monthTarget: 86, planDkm: 78, dayKhqt: 0, dayGdtd: 0, dayContract: 0, dayActual: 0, dayDkm: 0, cumKhqt: 990, cumGdtd: 258, contractActual: 69, monthActual: 69, cumDkm: 62, remKhqt: 2825, remGdtd: 259, backlog: 3, xhdNotDkm: 46 },
+      { id: 'v-bmw', group: 'Kinh doanh Xe Du lịch', name: 'BMW', thT10: 2, carryOver: 2, planKhqt: 36, planGdtd: 12, contractTarget: 4, monthTarget: 4, planDkm: 3, dayKhqt: 0, dayGdtd: 0, dayContract: 0, dayActual: 0, dayDkm: 0, cumKhqt: 19, cumGdtd: 3, contractActual: 1, monthActual: 1, cumDkm: 0, remKhqt: 69, remGdtd: 7, backlog: 2, xhdNotDkm: 0 },
+      { id: 'v-dl-sum', group: 'Kinh doanh Xe Du lịch', name: 'Tổng xe DL', isSummary: true, thT10: 113, carryOver: 4, planKhqt: 1323, planGdtd: 441, contractTarget: 147, monthTarget: 147, planDkm: 132, dayKhqt: 0, dayGdtd: 0, dayContract: 0, dayActual: 0, dayDkm: 0, cumKhqt: 1309, cumGdtd: 357, contractActual: 124, monthActual: 123, cumDkm: 103, remKhqt: 3718, remGdtd: 308, backlog: 3, xhdNotDkm: 80 },
+      { id: 'v-sr-th', group: 'Kinh doanh Xe Du lịch', name: 'SR Thanh Hóa', isSubRow: true, thT10: 68, carryOver: 2, planKhqt: 774, planGdtd: 258, contractTarget: 86, monthTarget: 86, planDkm: 78, dayKhqt: 0, dayGdtd: 0, dayContract: 0, dayActual: 0, dayDkm: 0, cumKhqt: 990, cumGdtd: 258, contractActual: 70, monthActual: 69, cumDkm: 62, remKhqt: 2825, remGdtd: 259, backlog: 3, xhdNotDkm: 46 },
       { id: 'v-sr-hh', group: 'Kinh doanh Xe Du lịch', name: 'SR Hoằng Hóa', isSubRow: true, thT10: 9, carryOver: 1, planKhqt: 135, planGdtd: 45, contractTarget: 15, monthTarget: 15, planDkm: 43, dayKhqt: 0, dayGdtd: 0, dayContract: 0, dayActual: 0, dayDkm: 0, cumKhqt: 67, cumGdtd: 20, contractActual: 15, monthActual: 15, cumDkm: 8, remKhqt: 164, remGdtd: 11, backlog: 0, xhdNotDkm: 14 },
       { id: 'v-sr-tx', group: 'Kinh doanh Xe Du lịch', name: 'SR Thọ Xuân', isSubRow: true, thT10: 36, carryOver: 1, planKhqt: 414, planGdtd: 138, contractTarget: 46, monthTarget: 46, planDkm: 11, dayKhqt: 0, dayGdtd: 0, dayContract: 0, dayActual: 0, dayDkm: 0, cumKhqt: 252, cumGdtd: 79, contractActual: 39, monthActual: 39, cumDkm: 33, remKhqt: 729, remGdtd: 38, backlog: 0, xhdNotDkm: 20 },
 
