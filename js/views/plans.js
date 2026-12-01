@@ -748,7 +748,7 @@
         ${[
           {
             title: '🚗 KD xe Du lịch',
-            delta: `Ngày: +${dlSum.dayContract} Ký / +${dlSum.dayActual} XHĐ`,
+            delta: dlSum.dayContract || dlSum.dayActual ? `Ngày: +${dlSum.dayContract} Ký / +${dlSum.dayActual} XHĐ` : '',
             rows: [
               { lbl: 'Ký HĐ mới', val: `${dlSum.contractActual} / ${dlSum.contractTarget} xe`, pct: calcPct(dlSum.contractActual, dlSum.contractTarget) },
               { lbl: 'Xuất hóa đơn (XHĐ)', val: `${dlSum.monthActual} / ${dlSum.monthTarget} xe`, pct: calcPct(dlSum.monthActual, dlSum.monthTarget) },
@@ -758,7 +758,7 @@
           },
           {
             title: '🚚 Kinh doanh xe Tải Bus',
-            delta: `Ngày: +${tbSum.dayContract} Ký / +${tbSum.dayActual} XHĐ`,
+            delta: tbSum.dayContract || tbSum.dayActual ? `Ngày: +${tbSum.dayContract} Ký / +${tbSum.dayActual} XHĐ` : '',
             rows: [
               { lbl: 'Ký HĐ mới', val: `${tbSum.contractActual} / ${tbSum.contractTarget} xe`, pct: calcPct(tbSum.contractActual, tbSum.contractTarget) },
               { lbl: 'Xuất hóa đơn (XHĐ)', val: `${tbSum.monthActual} / ${tbSum.monthTarget} xe`, pct: calcPct(tbSum.monthActual, tbSum.monthTarget) },
@@ -768,7 +768,7 @@
           },
           {
             title: '🔧 KD DVPT xe Du lịch',
-            delta: `Ngày: +${formatNum(dvDlSum.dayActual)} tr.đ`,
+            delta: dvDlSum.dayActual ? `Ngày: +${formatNum(dvDlSum.dayActual)} tr.đ` : '',
             rows: [
               { lbl: 'Tổng DT DVPT', val: `${formatNum(dvDlSum.monthActual)} / ${formatNum(dvDlSum.monthTarget)} tr.đ`, pct: calcPct(dvDlSum.monthActual, dvDlSum.monthTarget) },
               { lbl: 'DT DVSC', val: `${formatNum(dvDlSum.cumDvsc)} / ${formatNum(dvDlSum.planDvsc)} tr.đ`, pct: calcPct(dvDlSum.cumDvsc, dvDlSum.planDvsc) },
@@ -778,7 +778,7 @@
           },
           {
             title: '🛠️ KD DVPT xe Tải Bus',
-            delta: `Ngày: +${formatNum(dvTbSum.dayActual)} tr.đ`,
+            delta: dvTbSum.dayActual ? `Ngày: +${formatNum(dvTbSum.dayActual)} tr.đ` : '',
             rows: [
               { lbl: 'Tổng DT DVPT', val: `${formatNum(dvTbSum.monthActual)} / ${formatNum(dvTbSum.monthTarget)} tr.đ`, pct: calcPct(dvTbSum.monthActual, dvTbSum.monthTarget) },
               { lbl: 'DT DVSC', val: `${formatNum(dvTbSum.cumDvsc)} / ${formatNum(dvTbSum.planDvsc)} tr.đ`, pct: calcPct(dvTbSum.cumDvsc, dvTbSum.planDvsc) },
@@ -792,7 +792,7 @@
           <div class="kpi-card">
             <div class="kpi-domain-title">
               <span>${card.title}</span>
-              <span class="mono kpi-domain-delta">${card.delta}</span>
+              ${card.delta ? `<span class="mono kpi-domain-delta">${card.delta}</span>` : ''}
             </div>
             ${card.rows
               .map(
@@ -844,8 +844,8 @@
               <div class="mono" style="font-size:11.5px; color:var(--text-secondary);">
                 ${
                   f.isVehicle
-                    ? `Ký HĐ: +${f.daySub} (Hôm qua ${f.prev.prevContractActual} → ${f.currSub})<br/>XHĐ: +${f.dayMain} (Hôm qua ${f.prev.prevMonthActual} → ${f.currMain})`
-                    : `Tổng DT: +${formatNum(f.dayMain)} (Hôm qua ${formatNum(f.prev.prevMonthActual)} → ${formatNum(f.currMain)})<br/>DT DVSC: +${formatNum(f.daySub)} (Hôm qua ${formatNum(f.prevSub)} → ${formatNum(f.currSub)})`
+                    ? `Ký HĐ:${f.daySub ? ` +${f.daySub}` : ''} Lũy kế ${f.currSub} (Trước ${f.prev.prevContractActual})<br/>XHĐ:${f.dayMain ? ` +${f.dayMain}` : ''} Lũy kế ${f.currMain} (Trước ${f.prev.prevMonthActual})`
+                    : `Tổng DT:${f.dayMain ? ` +${formatNum(f.dayMain)}` : ''} Lũy kế ${formatNum(f.currMain)} (Trước ${formatNum(f.prev.prevMonthActual)})<br/>DT DVSC:${f.daySub ? ` +${formatNum(f.daySub)}` : ''} Lũy kế ${formatNum(f.currSub)} (Trước ${formatNum(f.prevSub)})`
                 }
               </div>
               ${
