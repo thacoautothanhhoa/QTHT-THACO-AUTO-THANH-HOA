@@ -46,7 +46,9 @@
     const year = d.getFullYear();
     const totalDays = new Date(year, month, 0).getDate();
     const pct = Number(((day / totalDays) * 100).toFixed(1));
-    return { day, month, year, totalDays, pct };
+    const prevMonth = month === 1 ? 12 : month - 1;
+    const prevYearShort = String(month === 1 ? year - 1 : year).slice(-2);
+    return { day, month, year, totalDays, pct, prevMonth, prevYearShort };
   }
 
   function getDailyScheduleInfo(daily) {
@@ -128,7 +130,7 @@
 
       const deltaMain = currMain - Number(prev.prevMonthActual || 0);
       const deltaSub = currSub - prevSub;
-      const hasChange = deltaMain !== 0 || deltaSub !== 0;
+      const hasChange = dayMain !== 0 || daySub !== 0 || deltaMain !== 0 || deltaSub !== 0;
       const isConfirmedZero = confirmedZero.has(meta.key);
       const updated = hasChange || isConfirmedZero;
 
@@ -351,8 +353,8 @@
             <thead>
               <tr>
                 <th rowspan="2" class="col-name">Sản phẩm / Showroom</th>
-                <th rowspan="2">TH T10<br/>/25</th>
-                <th rowspan="2">Tồn<br/>T11</th>
+                <th rowspan="2">TH T${timeInfo.prevMonth}<br/>/${timeInfo.prevYearShort}</th>
+                <th rowspan="2">Tồn<br/>T${timeInfo.month}</th>
                 <th colspan="5" class="grp-plan">Chỉ tiêu Tháng ${timeInfo.month}.${timeInfo.year}</th>
                 <th colspan="5" class="grp-day">Thực hiện ngày ${escapeHtml(daily.reportDate)}</th>
                 <th colspan="7" class="grp-cum">Lũy kế tháng đến ${escapeHtml(daily.reportDate)}</th>
@@ -419,8 +421,8 @@
             <thead>
               <tr>
                 <th rowspan="2" class="col-name">Mảng / Xưởng Dịch vụ</th>
-                <th rowspan="2">TH T10<br/>/25</th>
-                <th rowspan="2">Tồn<br/>T11</th>
+                <th rowspan="2">TH T${timeInfo.prevMonth}<br/>/${timeInfo.prevYearShort}</th>
+                <th rowspan="2">Tồn<br/>T${timeInfo.month}</th>
                 <th colspan="3" class="grp-plan">Chỉ tiêu Tháng ${timeInfo.month}.${timeInfo.year}</th>
                 <th colspan="3" class="grp-day">Thực hiện ngày ${escapeHtml(daily.reportDate)}</th>
                 <th colspan="5" class="grp-cum">Lũy kế tháng đến ${escapeHtml(daily.reportDate)}</th>
@@ -584,14 +586,14 @@
         vWidths,
         [
           { label: 'KINH DOANH XE (xe)', start: 0, span: 1, bg: '#e8eef7' },
-          { label: 'TH T10/25', start: 1, span: 1, bg: '#ffff00' },
-          { label: 'Tồn T11', start: 2, span: 1 },
+          { label: `TH T${timeInfo.prevMonth}/${timeInfo.prevYearShort}`, start: 1, span: 1, bg: '#ffff00' },
+          { label: `Tồn T${timeInfo.month}`, start: 2, span: 1 },
           { label: `Chỉ tiêu Tháng ${timeInfo.month}.${timeInfo.year}`, start: 3, span: 5 },
           { label: 'Thực hiện ngày', start: 8, span: 5 },
           { label: `Lũy kế tháng ${timeInfo.month} đến ${daily.reportDate}`, start: 13, span: 7 },
           { label: 'Còn lại', start: 20, span: 4 },
         ],
-        ['Nội dung', 'T10/25', 'Tồn', 'KHQT', 'GDTD', 'Ký HĐ', 'XHĐ', 'ĐKM', 'KHQT', 'GDTD', 'Ký HĐ', 'XHĐ', 'ĐKM', 'KHQT', 'GDTD', 'Ký HĐ', '%TH', 'XHĐ', '%TH', 'ĐKM', 'KHQT', 'GDTD', 'HĐ tồn', 'ChưaĐK'],
+        ['Nội dung', `T${timeInfo.prevMonth}/${timeInfo.prevYearShort}`, 'Tồn', 'KHQT', 'GDTD', 'Ký HĐ', 'XHĐ', 'ĐKM', 'KHQT', 'GDTD', 'Ký HĐ', 'XHĐ', 'ĐKM', 'KHQT', 'GDTD', 'Ký HĐ', '%TH', 'XHĐ', '%TH', 'ĐKM', 'KHQT', 'GDTD', 'HĐ tồn', 'ChưaĐK'],
         vRows,
         (r) => {
           const cPct = r.contractTarget > 0 ? Math.round((r.contractActual / r.contractTarget) * 100) : null;
@@ -634,14 +636,14 @@
         dWidths,
         [
           { label: 'KINH DOANH DVPT (Triệu đồng)', start: 0, span: 1, bg: '#e8eef7' },
-          { label: 'TH T10/25', start: 1, span: 1, bg: '#ffff00' },
-          { label: 'Tồn T11', start: 2, span: 1 },
+          { label: `TH T${timeInfo.prevMonth}/${timeInfo.prevYearShort}`, start: 1, span: 1, bg: '#ffff00' },
+          { label: `Tồn T${timeInfo.month}`, start: 2, span: 1 },
           { label: `Chỉ tiêu Tháng ${timeInfo.month}.${timeInfo.year}`, start: 3, span: 3 },
           { label: 'Thực hiện ngày', start: 6, span: 3 },
           { label: `Lũy kế tháng ${timeInfo.month} đến ${daily.reportDate}`, start: 9, span: 5 },
           { label: 'Tồn xưởng', start: 14, span: 2 },
         ],
-        ['Nội dung', 'T10/25', 'Tồn', 'Lượt xe', 'Tổng DT', 'DVSC', 'Lượt', 'Tổng DT', 'DVSC', 'Lượt', 'Tổng DT', '%TH', 'DVSC', '%TH', 'Lượt tồn', 'DT tồn'],
+        ['Nội dung', `T${timeInfo.prevMonth}/${timeInfo.prevYearShort}`, 'Tồn', 'Lượt xe', 'Tổng DT', 'DVSC', 'Lượt', 'Tổng DT', 'DVSC', 'Lượt', 'Tổng DT', '%TH', 'DVSC', '%TH', 'Lượt tồn', 'DT tồn'],
         dRows,
         (r) => {
           const dtPct = r.monthTarget > 0 ? Math.round((r.monthActual / r.monthTarget) * 100) : null;
