@@ -158,6 +158,7 @@
     const dRows = daily.dvptRows || [];
     const vBrandIds = ['v-kia', 'v-mazda', 'v-peugeot', 'v-bmw', 'v-tn', 'v-tt', 'v-tnang', 'v-bus'];
     const vBrands = vRows.filter((r) => vBrandIds.includes(r.id));
+    const vQsdBrands = vRows.filter((r) => r.group === 'Kinh doanh Xe DL đã QSD' && !r.isSummary && (r.contractTarget > 0 || r.monthTarget > 0 || r.contractActual > 0 || r.monthActual > 0));
     const dvItems = dRows.filter((r) => !r.isSummary && !r.isSubRow && r.monthTarget > 0);
     const srVehicleMeta = [
       { id: 'v-sr-th', label: 'SR Thanh Hóa (DL)' },
@@ -218,24 +219,26 @@
       `;
     };
 
+    const renderVehicleBarRow = (r, displayName) =>
+      renderDualBarRow({
+        editAttr: `data-edit-vehicle="${escapeHtml(r.id)}"`,
+        name: displayName || r.name,
+        dayBlueText: r.dayContract > 0 ? `+${r.dayContract} Ký` : '',
+        dayGreenText: r.dayActual > 0 ? `+${r.dayActual} XHĐ` : '',
+        backlogText: r.backlog > 0 ? `Tồn ${r.backlog}` : '',
+        primaryLabel: 'Ký',
+        primaryValText: `${r.contractActual}/${r.contractTarget}`,
+        primaryPct: calcPct(r.contractActual, r.contractTarget),
+        hasSecondary: true,
+        secondaryLabel: 'XHĐ',
+        secondaryValText: `${r.monthActual}/${r.monthTarget}`,
+        secondaryPct: calcPct(r.monthActual, r.monthTarget),
+      });
+
     const srVehicleRows = srVehicleMeta
       .map((m) => {
         const r = vRows.find((x) => x.id === m.id);
-        if (!r) return '';
-        return renderDualBarRow({
-          editAttr: `data-edit-vehicle="${escapeHtml(r.id)}"`,
-          name: m.label,
-          dayBlueText: r.dayContract > 0 ? `+${r.dayContract} Ký` : '',
-          dayGreenText: r.dayActual > 0 ? `+${r.dayActual} XHĐ` : '',
-          backlogText: r.backlog > 0 ? `Tồn ${r.backlog}` : '',
-          primaryLabel: 'Ký',
-          primaryValText: `${r.contractActual}/${r.contractTarget}`,
-          primaryPct: calcPct(r.contractActual, r.contractTarget),
-          hasSecondary: true,
-          secondaryLabel: 'XHĐ',
-          secondaryValText: `${r.monthActual}/${r.monthTarget}`,
-          secondaryPct: calcPct(r.monthActual, r.monthTarget),
-        });
+        return r ? renderVehicleBarRow(r, m.label) : '';
       })
       .join('');
 
@@ -273,24 +276,12 @@
                 <span><span class="dot-swatch" style="background:#dc2626;"></span>Mốc ${timeInfo.pct}%</span>
               </div>
             </div>
-            ${vBrands
-              .map((r) =>
-                renderDualBarRow({
-                  editAttr: `data-edit-vehicle="${escapeHtml(r.id)}"`,
-                  name: r.name,
-                  dayBlueText: r.dayContract > 0 ? `+${r.dayContract} Ký` : '',
-                  dayGreenText: r.dayActual > 0 ? `+${r.dayActual} XHĐ` : '',
-                  backlogText: r.backlog > 0 ? `Tồn ${r.backlog}` : '',
-                  primaryLabel: 'Ký',
-                  primaryValText: `${r.contractActual}/${r.contractTarget}`,
-                  primaryPct: calcPct(r.contractActual, r.contractTarget),
-                  hasSecondary: true,
-                  secondaryLabel: 'XHĐ',
-                  secondaryValText: `${r.monthActual}/${r.monthTarget}`,
-                  secondaryPct: calcPct(r.monthActual, r.monthTarget),
-                })
-              )
-              .join('')}
+            ${vBrands.map((r) => renderVehicleBarRow(r)).join('')}
+            ${
+              vQsdBrands.length
+                ? `<div class="visual-sub-divider">🔁 Xe Du lịch đã QSD</div>${vQsdBrands.map((r) => renderVehicleBarRow(r)).join('')}`
+                : ''
+            }
           </div>
 
           <div class="visual-panel">
@@ -737,7 +728,7 @@
         </div>
       </div>
 
-      <!-- Tiêu đề Báo cáo Ngày ngay trên đầu 4 ô đánh giá theo mảng -->
+      <!-- Tiêu đề Báo cáo Ngày ngay trên đầu 5 ô đánh giá theo mảng -->
       <div class="report-frame-head" style="margin: 0 0 6px; padding: 6px 10px; background: var(--bg-elevated); border: 1px solid var(--border-strong); border-radius: var(--radius-md);">
         <div>
           THACO AUTO THANH HÓA &nbsp;|&nbsp; BÁO CÁO NGÀY ${escapeHtml(daily.reportDate)}
@@ -745,8 +736,8 @@
         </div>
       </div>
 
-      <!-- 4 Ô Tổng Theo Mảng (co gọn để đẩy toàn bộ 3 bảng phía dưới lên trọn khung hình) -->
-      <div class="kpi-grid compact-kpi">
+      <!-- 5 Ô Tổng Theo Mảng (co gọn để đẩy toàn bộ 3 bảng phía dưới lên trọn khung hình) -->
+      <div class="kpi-grid compact-kpi kpi-grid-5">
         ${[
           {
             title: '🚗 KD xe Du lịch',
@@ -767,6 +758,16 @@
             ],
             backlogLbl: 'HĐ tồn (chưa XHĐ)',
             backlogVal: `${tbSum.backlog} HĐ`,
+          },
+          {
+            title: '🔁 KD xe DL đã QSD',
+            delta: qsdSum.dayContract || qsdSum.dayActual ? `Ngày: +${qsdSum.dayContract} Ký / +${qsdSum.dayActual} XHĐ` : '',
+            rows: [
+              { lbl: 'Ký HĐ mới', val: `${qsdSum.contractActual} / ${qsdSum.contractTarget} xe`, pct: calcPct(qsdSum.contractActual, qsdSum.contractTarget) },
+              { lbl: 'Xuất hóa đơn (XHĐ)', val: `${qsdSum.monthActual} / ${qsdSum.monthTarget} xe`, pct: calcPct(qsdSum.monthActual, qsdSum.monthTarget) },
+            ],
+            backlogLbl: 'HĐ tồn (chưa XHĐ)',
+            backlogVal: `${qsdSum.backlog} HĐ`,
           },
           {
             title: '🔧 KD DVPT xe Du lịch',

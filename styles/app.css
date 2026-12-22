@@ -230,9 +230,11 @@ button, input, select, textarea { font-family: inherit; font-size: inherit; colo
 .kpi-sub-row strong { font-size: 13px; color: var(--text-primary); }
 .kpi-backlog-line { margin-top: 10px; padding-top: 8px; border-top: 1px solid var(--border-subtle); display: flex; justify-content: space-between; align-items: center; font-size: 12px; }
 
-/* Phiên bản co gọn cho 4 ô tổng mảng trên cùng để đẩy bảng dưới lên trọn khung hình */
+/* Phiên bản co gọn cho 5 ô tổng mảng trên cùng để đẩy bảng dưới lên trọn khung hình */
 .kpi-grid.compact-kpi { gap: 8px; margin-bottom: 7px; }
+.kpi-grid.compact-kpi.kpi-grid-5 { grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 6px; }
 .kpi-grid.compact-kpi .kpi-card { padding: 7px 10px; }
+.kpi-grid.compact-kpi.kpi-grid-5 .kpi-card { padding: 6px 8px; }
 .kpi-grid.compact-kpi .kpi-domain-title { font-size: 12px; margin-bottom: 4px; gap: 4px; flex-wrap: nowrap; }
 .kpi-grid.compact-kpi .kpi-domain-title > span:first-child { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .kpi-grid.compact-kpi .kpi-domain-delta { font-size: 10px; color: var(--text-muted); white-space: nowrap; flex-shrink: 0; }
@@ -461,6 +463,7 @@ details.notion-toggle .toggle-body { margin-top: 10px; padding-top: 10px; border
 .exec-table tbody tr:hover td { background: var(--bg-hover); }
 
 @media (max-width: 1240px) {
+  .kpi-grid.compact-kpi.kpi-grid-5 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
   .visual-grid-3 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
 @media (max-width: 1100px) {
@@ -498,7 +501,7 @@ details.notion-toggle .toggle-body { margin-top: 10px; padding-top: 10px; border
 .sidebar-backdrop { display: none; }
 
 @media (max-width: 1024px) {
-  .kpi-grid, .three-col, .hierarchy-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .kpi-grid, .kpi-grid.compact-kpi.kpi-grid-5, .three-col, .hierarchy-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .two-col { grid-template-columns: 1fr; }
 }
 
@@ -507,7 +510,7 @@ details.notion-toggle .toggle-body { margin-top: 10px; padding-top: 10px; border
   .search-placeholder { display: none; }
   .topbar-search-btn { min-width: auto; }
   .page-content { padding: 18px 16px 56px; }
-  .kpi-grid, .three-col, .hierarchy-grid, .form-row-2 { grid-template-columns: 1fr; }
+  .kpi-grid, .kpi-grid.compact-kpi.kpi-grid-5, .three-col, .hierarchy-grid, .form-row-2 { grid-template-columns: 1fr; }
   .sidebar { position: fixed; left: 0; top: 0; transform: translateX(-100%); box-shadow: var(--shadow-lg); }
   .app-shell.mobile-open .sidebar { transform: translateX(0); }
   .app-shell.mobile-open .sidebar-backdrop { display: block; position: fixed; inset: 0; background: rgba(0, 0, 0, 0.45); z-index: 25; }
