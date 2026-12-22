@@ -737,7 +737,7 @@
       <div class="kpi-grid compact-kpi kpi-grid-5">
         ${[
           {
-            title: '🚗 KD xe Du lịch',
+            title: '🚗 Xe DL',
             delta: dlSum.dayContract || dlSum.dayActual ? `Ngày: +${dlSum.dayContract} Ký / +${dlSum.dayActual} XHĐ` : '',
             rows: [
               { lbl: 'Ký HĐ mới', val: `${dlSum.contractActual} / ${dlSum.contractTarget} xe`, pct: calcPct(dlSum.contractActual, dlSum.contractTarget) },
@@ -747,7 +747,7 @@
             backlogVal: `${dlSum.backlog} HĐ`,
           },
           {
-            title: '🚚 Kinh doanh xe Tải Bus',
+            title: '🚚 Xe TB',
             delta: tbSum.dayContract || tbSum.dayActual ? `Ngày: +${tbSum.dayContract} Ký / +${tbSum.dayActual} XHĐ` : '',
             rows: [
               { lbl: 'Ký HĐ mới', val: `${tbSum.contractActual} / ${tbSum.contractTarget} xe`, pct: calcPct(tbSum.contractActual, tbSum.contractTarget) },
@@ -757,7 +757,7 @@
             backlogVal: `${tbSum.backlog} HĐ`,
           },
           {
-            title: '🔁 KD xe DL đã QSD',
+            title: '🔁 Xe QSD',
             delta: qsdSum.dayContract || qsdSum.dayActual ? `Ngày: +${qsdSum.dayContract} Ký / +${qsdSum.dayActual} XHĐ` : '',
             rows: [
               { lbl: 'Ký HĐ mới', val: `${qsdSum.contractActual} / ${qsdSum.contractTarget} xe`, pct: calcPct(qsdSum.contractActual, qsdSum.contractTarget) },
@@ -767,7 +767,7 @@
             backlogVal: `${qsdSum.backlog} HĐ`,
           },
           {
-            title: '🔧 KD DVPT xe Du lịch',
+            title: '🔧 DVPT DL',
             delta: dvDlSum.dayActual ? `Ngày: +${formatNum(dvDlSum.dayActual)} tr.đ` : '',
             rows: [
               { lbl: 'Tổng DT DVPT', val: `${formatNum(dvDlSum.monthActual)} / ${formatNum(dvDlSum.monthTarget)} tr.đ`, pct: calcPct(dvDlSum.monthActual, dvDlSum.monthTarget) },
@@ -777,7 +777,7 @@
             backlogVal: `${formatNum(dvDlSum.backlog)} tr.đ (${formatNum(dvDlSum.backlogVisits)} lượt)`,
           },
           {
-            title: '🛠️ KD DVPT xe Tải Bus',
+            title: '🛠️ DVPT TB',
             delta: dvTbSum.dayActual ? `Ngày: +${formatNum(dvTbSum.dayActual)} tr.đ` : '',
             rows: [
               { lbl: 'Tổng DT DVPT', val: `${formatNum(dvTbSum.monthActual)} / ${formatNum(dvTbSum.monthTarget)} tr.đ`, pct: calcPct(dvTbSum.monthActual, dvTbSum.monthTarget) },
