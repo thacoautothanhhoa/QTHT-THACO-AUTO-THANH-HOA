@@ -156,10 +156,21 @@
     const timeInfo = getMonthTimeProgress(daily.reportDate);
     const vRows = daily.vehicleRows || [];
     const dRows = daily.dvptRows || [];
-    const vBrandIds = ['v-kia', 'v-mazda', 'v-peugeot', 'v-bmw', 'v-tn', 'v-tt', 'v-tnang', 'v-bus'];
-    const vBrands = vRows.filter((r) => vBrandIds.includes(r.id));
+    const vDlBrands = vRows.filter((r) => ['v-kia', 'v-mazda', 'v-peugeot', 'v-bmw'].includes(r.id));
+    const vTbBrands = vRows.filter((r) => ['v-tn', 'v-tt', 'v-tnang', 'v-bus'].includes(r.id));
     const vQsdBrands = vRows.filter((r) => r.group === 'Kinh doanh Xe DL đã QSD' && !r.isSummary && (r.contractTarget > 0 || r.monthTarget > 0 || r.contractActual > 0 || r.monthActual > 0));
     const dvItems = dRows.filter((r) => !r.isSummary && !r.isSubRow && r.monthTarget > 0);
+    const dvDlItems = dvItems.filter((r) => r.group === 'Dịch vụ Phụ tùng Du lịch');
+    const dvTbItems = dvItems.filter((r) => r.group === 'Dịch vụ Phụ tùng Tải Bus');
+    const vehicleSections = [
+      { title: '🚗 KD Xe Du lịch', rows: vDlBrands },
+      { title: '🚚 KD Xe Tải Bus', rows: vTbBrands },
+      { title: '🔁 Xe Du lịch đã QSD', rows: vQsdBrands },
+    ];
+    const dvptSections = [
+      { title: '🔧 DVPT Du lịch', rows: dvDlItems },
+      { title: '🛠️ DVPT Tải Bus', rows: dvTbItems },
+    ];
     const srVehicleMeta = [
       { id: 'v-sr-th', label: 'SR Thanh Hóa (DL)' },
       { id: 'v-sr-hh', label: 'SR Hoằng Hóa (DL)' },
@@ -242,24 +253,26 @@
       })
       .join('');
 
+    const renderDvptBarRow = (r, displayName) =>
+      renderDualBarRow({
+        editAttr: `data-edit-dvpt="${escapeHtml(r.id)}"`,
+        name: displayName || r.name,
+        dayBlueText: r.dayActual > 0 ? `+${formatNum(r.dayActual)} tr` : '',
+        dayGreenText: r.dayDvsc > 0 ? `+${formatNum(r.dayDvsc)} SC` : '',
+        backlogText: r.backlog > 0 ? `Tồn ${formatNum(r.backlog)}` : '',
+        primaryLabel: 'Tổng',
+        primaryValText: `${formatNum(r.monthActual)}/${formatNum(r.monthTarget)}`,
+        primaryPct: calcPct(r.monthActual, r.monthTarget),
+        hasSecondary: r.planDvsc > 0,
+        secondaryLabel: 'DVSC',
+        secondaryValText: `${formatNum(r.cumDvsc)}/${formatNum(r.planDvsc)}`,
+        secondaryPct: calcPct(r.cumDvsc, r.planDvsc),
+      });
+
     const srDvptRows = srDvptMeta
       .map((m) => {
         const r = dRows.find((x) => x.id === m.id);
-        if (!r) return '';
-        return renderDualBarRow({
-          editAttr: `data-edit-dvpt="${escapeHtml(r.id)}"`,
-          name: m.label,
-          dayBlueText: r.dayActual > 0 ? `+${formatNum(r.dayActual)} tr` : '',
-          dayGreenText: r.dayDvsc > 0 ? `+${formatNum(r.dayDvsc)} SC` : '',
-          backlogText: r.backlog > 0 ? `Tồn ${formatNum(r.backlog)}` : '',
-          primaryLabel: 'Tổng',
-          primaryValText: `${formatNum(r.monthActual)}/${formatNum(r.monthTarget)}`,
-          primaryPct: calcPct(r.monthActual, r.monthTarget),
-          hasSecondary: r.planDvsc > 0,
-          secondaryLabel: 'DVSC',
-          secondaryValText: `${formatNum(r.cumDvsc)}/${formatNum(r.planDvsc)}`,
-          secondaryPct: calcPct(r.cumDvsc, r.planDvsc),
-        });
+        return r ? renderDvptBarRow(r, m.label) : '';
       })
       .join('');
 
@@ -276,12 +289,10 @@
                 <span><span class="dot-swatch" style="background:#dc2626;"></span>Mốc ${timeInfo.pct}%</span>
               </div>
             </div>
-            ${vBrands.map((r) => renderVehicleBarRow(r)).join('')}
-            ${
-              vQsdBrands.length
-                ? `<div class="visual-sub-divider">🔁 Xe Du lịch đã QSD</div>${vQsdBrands.map((r) => renderVehicleBarRow(r)).join('')}`
-                : ''
-            }
+            ${vehicleSections
+              .filter((sec) => sec.rows.length > 0)
+              .map((sec) => `<div class="visual-sub-divider">${sec.title}</div>${sec.rows.map((r) => renderVehicleBarRow(r)).join('')}`)
+              .join('')}
           </div>
 
           <div class="visual-panel">
@@ -293,23 +304,9 @@
                 <span><span class="dot-swatch" style="background:#dc2626;"></span>Mốc ${timeInfo.pct}%</span>
               </div>
             </div>
-            ${dvItems
-              .map((r) =>
-                renderDualBarRow({
-                  editAttr: `data-edit-dvpt="${escapeHtml(r.id)}"`,
-                  name: r.name,
-                  dayBlueText: r.dayActual > 0 ? `+${formatNum(r.dayActual)} tr` : '',
-                  dayGreenText: r.dayDvsc > 0 ? `+${formatNum(r.dayDvsc)} SC` : '',
-                  backlogText: r.backlog > 0 ? `Tồn ${formatNum(r.backlog)}` : '',
-                  primaryLabel: 'Tổng',
-                  primaryValText: `${formatNum(r.monthActual)}/${formatNum(r.monthTarget)}`,
-                  primaryPct: calcPct(r.monthActual, r.monthTarget),
-                  hasSecondary: r.planDvsc > 0,
-                  secondaryLabel: 'DVSC',
-                  secondaryValText: `${formatNum(r.cumDvsc)}/${formatNum(r.planDvsc)}`,
-                  secondaryPct: calcPct(r.cumDvsc, r.planDvsc),
-                })
-              )
+            ${dvptSections
+              .filter((sec) => sec.rows.length > 0)
+              .map((sec) => `<div class="visual-sub-divider">${sec.title}</div>${sec.rows.map((r) => renderDvptBarRow(r)).join('')}`)
               .join('')}
           </div>
 
